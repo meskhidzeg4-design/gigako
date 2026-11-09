@@ -1,0 +1,25 @@
+# OGC documents
+- url: https://portal.ogc.org/public_ogc/api/docs.php
+  dest: definitions/docs/docs.json
+  object-diff: true
+
+# Working groups from API
+- url: https://portal.ogc.org/public_ogc/api/working_groups.php
+  dest: entities/bodies.json
+  object-diff: true
+
+# Standards roadmap from API
+- url: https://portal.ogc.org/services/srv_standards_roadmap_json.php
+  dest: incubation/standards-roadmap/standards-roadmap.json
+  object-diff: true
+
+# Namespaces defined in Specifications Google Spreadsheet
+# NOTE: Missing since OGC moved away from Google Workspace?
+#- url: https://docs.google.com/spreadsheets/d/1NX8mLwnqUSBDaIq7go9IwEeCJsbcDV2vdhrscRqG5jc/export?format=csv
+#  dest: definitions/docs/is-namespaces.csv
+#  object-diff: false
+
+# Specifications to Engineering Reports mapping Google Spreadsheet
+- url: https://docs.google.com/spreadsheets/d/1ZStyv0ntui0RL_3AeK0Xrw2UrMuwoe6B/export?format=csv
+  dest: definitions/docs/specs-to-engineering-reports.csv
+  object-diff: false
