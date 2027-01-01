@@ -7,6 +7,14 @@ from lxml import etree
 import json
 import sys
 from datetime import datetime
+from urllib.parse import urlparse
+
+def is_trusted_opengis_url(value):
+    try:
+        parsed = urlparse(value.strip())
+    except Exception:
+        return False
+    return parsed.scheme == "https" and parsed.hostname == "www.opengis.net"
 
 def check_num_segments(inputstring):
     #inputstring = "https://docs.ogc.org/is/22-047r1/22-047r1.html#conf_mf_tproperty_delete_success,http://www.opengis.net/spec/geosparql/1.1/conf/movingfeatures/tproperty-delete-success"
@@ -129,7 +137,7 @@ def main(argv):
                                 print(str(label_text)+"\n")  ### HERE
                                 existing_values = outputstring.split(",")
                                 if label_text and label_text not in existing_values:
-                                    if "www.opengis.net" in label_text or "https://www.opengis.net" in label_text:
+                                    if is_trusted_opengis_url(label_text):
                                         outputstring = append_if_new(outputstring, label_text)
                                     else:
                                         outputstring = append_if_new(outputstring, baseURI + label_text)
